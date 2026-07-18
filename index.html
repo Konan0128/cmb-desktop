@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>招呼工作 · 属地经营助手 Web 原型</title>
+    <meta name="description" content="面向招商银行客户经理的属地客户可视化看板 Web 原型" />
+    <link rel="stylesheet" href="./styles-v3.css?v=10" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="app-header">
+        <div class="brand-row">
+          <div class="work-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div>
+            <strong>招呼工作</strong>
+            <span id="appContext">成都综合支行 · 对公客户经理</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-button notification-button" type="button" aria-label="通知"><i aria-hidden="true"></i><em>12</em></button>
+          <button class="icon-button fullscreen-button" type="button" aria-label="全屏"><span aria-hidden="true">⛶</span></button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="view active" data-view-panel="home">
+          <div class="page-hero home-hero">
+            <div>
+              <div class="breadcrumb">‹ 对公工作台 <span>您好，张经理</span></div>
+              <h1>属地经营助手</h1>
+              <p>成都综合支行 · 对公客户经理 ›</p>
+            </div>
+          </div>
+
+          <section class="customer-layer-section">
+            <div class="section-heading layer-heading">
+              <div><span class="section-index">K</span><h2>K型客户结构</h2></div>
+              <p>按成长路径划分属地客户</p>
+            </div>
+            <div class="customer-layer-grid" id="customerLayerGrid"></div>
+          </section>
+
+          <div class="home-grid">
+            <article class="app-card module-card module-map" tabindex="0" role="button" data-open-view="map" aria-label="进入区域总览">
+              <div class="card-head">
+                <div class="module-heading">
+                  <span class="module-icon" aria-hidden="true">区</span>
+                  <div>
+                    <h2>区域总览</h2>
+                    <p>客户密度 · 企业规模分布</p>
+                  </div>
+                </div>
+                <span class="card-arrow" aria-hidden="true">›</span>
+              </div>
+              <div class="mini-map" id="homeMiniMap"></div>
+              <div class="legend-row">
+                <span><i class="red"></i>电子信息</span>
+                <span><i class="green"></i>生物医药</span>
+                <span><i class="orange"></i>先进制造</span>
+                <span><i class="purple"></i>低空经济</span>
+              </div>
+              <div class="card-link">查看区域 <span>›</span></div>
+            </article>
+
+            <article class="app-card module-card module-industry" tabindex="0" role="button" data-open-view="industry" aria-label="进入行业洞察">
+              <div class="card-head">
+                <div class="module-heading">
+                  <span class="module-icon" aria-hidden="true">链</span>
+                  <div>
+                    <h2>行业洞察</h2>
+                    <p>重点产业链景气度 TOP3</p>
+                  </div>
+                </div>
+                <span class="card-arrow" aria-hidden="true">›</span>
+              </div>
+              <div class="rank-list" id="homeIndustryRanks"></div>
+              <div class="card-link">查看更多 <span>›</span></div>
+            </article>
+
+            <article class="app-card module-card module-policy" tabindex="0" role="button" data-open-view="policy" aria-label="进入政策智配">
+              <div class="card-head">
+                <div class="module-heading">
+                  <span class="module-icon" aria-hidden="true">策</span>
+                  <div class="module-title-group">
+                    <div><h2>政策智配</h2><span class="tag-hot">新机会</span></div>
+                    <p>属地政策与客户智能匹配</p>
+                  </div>
+                </div>
+                <span class="card-arrow" aria-hidden="true">›</span>
+              </div>
+              <h3 class="policy-title">《成都市支持人工智能企业梯度培育若干措施》</h3>
+              <div class="match-list" id="homePolicyMatches"></div>
+              <div class="card-link">全部政策机会 <span>›</span></div>
+            </article>
+
+            <article class="app-card module-card module-customer" tabindex="0" role="button" data-open-view="customer" aria-label="进入客户360">
+              <div class="card-head">
+                <div class="module-heading">
+                  <span class="module-icon" aria-hidden="true">客</span>
+                  <div class="module-title-group">
+                    <div><h2>客户360</h2><span class="tag-hot">高潜客户</span></div>
+                    <p>企业经营价值与行动建议</p>
+                  </div>
+                </div>
+                <span class="card-arrow" aria-hidden="true">›</span>
+              </div>
+              <div class="customer-preview" id="homeCustomerPreview"></div>
+              <div class="card-link">查看画像 <span>›</span></div>
+            </article>
+          </div>
+
+          <article class="app-card action-card">
+            <div class="card-head">
+              <div><h2>四看一做</h2><p>客户经理今日经营行动</p></div>
+              <span class="muted-label" id="actionCount">5 项行动</span>
+            </div>
+            <div class="action-list" id="actionList"></div>
+          </article>
+        </section>
+
+        <section class="view" data-view-panel="customer-layer">
+          <div class="subpage-header">
+            <button class="back-button" type="button" data-back-home>‹ 属地经营助手</button>
+            <span>客户分层</span>
+          </div>
+          <div class="customer-layer-detail" id="customerLayerDetail"></div>
+        </section>
+
+        <section class="view" data-view-panel="map">
+          <div class="subpage-header">
+            <button class="back-button" type="button" data-back-home>‹ 属地经营助手</button>
+            <span>区域总览</span>
+          </div>
+          <div class="page-hero compact-hero">
+            <div>
+              <p class="location-line">成都综合支行 · 对公客户经理 · 张经理</p>
+              <h1 id="regionTitle">成都区域客户地图</h1>
+              <p id="regionSubtitle">以地图发现辖区企业与高价值商机</p>
+            </div>
+            <div class="map-summary" id="mapSummary"></div>
+          </div>
+
+          <div class="map-filters" aria-label="地图筛选条件">
+            <label>
+              <span>行业</span>
+              <select id="industryFilter">
+                <option value="all">全部行业</option>
+                <option value="electronic">电子信息</option>
+                <option value="biomed">生物医药</option>
+                <option value="manufacturing">先进制造</option>
+                <option value="low-altitude">低空经济</option>
+                <option value="service">现代服务</option>
+              </select>
+            </label>
+            <label>
+              <span>企业规模</span>
+              <select id="scaleFilter">
+                <option value="all">全部规模</option>
+                <option value="large">大型</option>
+                <option value="medium">中型</option>
+                <option value="small">小型</option>
+              </select>
+            </label>
+            <label class="quality-toggle">
+              <input id="qualityFilter" type="checkbox" />
+              <span>仅看优质客户</span>
+            </label>
+            <button class="filter-reset" id="resetFilters" type="button">重置</button>
+          </div>
+
+          <div class="region-kpis" id="regionKpis"></div>
+
+          <div class="map-layout">
+            <article class="app-card map-card">
+              <div class="card-head map-card-head">
+                <div>
+                  <h2>属地客户地图</h2>
+                  <p>颜色代表行业，气泡大小代表企业规模</p>
+                </div>
+                <div class="map-head-actions">
+                  <div class="map-zoom-controls" aria-label="地图缩放">
+                    <button type="button" id="zoomOut" aria-label="缩小地图">−</button>
+                    <span id="mapZoomValue">100%</span>
+                    <button type="button" id="zoomIn" aria-label="放大地图">+</button>
+                  </div>
+                  <button class="outline-action" type="button" id="resetMap">返回全图</button>
+                </div>
+              </div>
+              <div class="region-map" id="regionMap"></div>
+              <div class="map-legend">
+                <div class="industry-legend">
+                  <span><i class="red"></i>电子信息</span>
+                  <span><i class="green"></i>生物医药</span>
+                  <span><i class="orange"></i>先进制造</span>
+                  <span><i class="purple"></i>低空经济</span>
+                  <span><i class="blue"></i>现代服务</span>
+                </div>
+                <div class="scale-legend">
+                  <span><i class="bubble-sm"></i>小型</span>
+                  <span><i class="bubble-md"></i>中型</span>
+                  <span><i class="bubble-lg"></i>大型</span>
+                </div>
+              </div>
+              <p class="map-source">边界数据：ChinaGeoJson / DataV.GeoAtlas · 本地 SVG 渲染</p>
+            </article>
+
+            <aside class="map-side">
+              <article class="app-card selection-card" id="mapSelection"></article>
+              <article class="app-card region-profile">
+                <div class="card-head">
+                  <h2>区域画像</h2>
+                </div>
+                <div id="regionProfile"></div>
+              </article>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="industry">
+          <div class="subpage-header">
+            <button class="back-button" type="button" data-back-home>‹ 属地经营助手</button>
+            <span>行业洞察</span>
+          </div>
+          <div class="industry-page-head">
+            <div class="sub-tabs" aria-label="行业洞察视图">
+              <button class="active" type="button" data-industry-tab="chain">看行业</button>
+              <button type="button" data-industry-tab="enterprise">看企业</button>
+            </div>
+          </div>
+
+          <div class="industry-tab active" data-industry-panel="chain">
+            <div class="industry-title">
+              <div>
+                <h1>低空经济产业链</h1>
+                <p>成都区域 · 行业洞察</p>
+              </div>
+            </div>
+            <div class="industry-kpis" id="industryKpis"></div>
+            <div class="industry-grid">
+              <article class="app-card trend-card">
+                <h2>景气度趋势（近6月）</h2>
+                <div class="line-chart" id="industryTrend"></div>
+              </article>
+              <article class="app-card distribution-card">
+                <h2>区域分布</h2>
+                <div class="district-ranking" id="districtRanking"></div>
+              </article>
+              <article class="app-card chain-card">
+                <h2>链上结构</h2>
+                <div class="chain-steps" id="chainSteps"></div>
+              </article>
+              <article class="app-card ai-summary">
+                <div class="ai-title"><span>AI</span><h2>洞察结论</h2></div>
+                <p id="aiIndustrySummary"></p>
+              </article>
+            </div>
+            <div class="industry-actions">
+              <button class="outline-action" type="button" data-show-toast="已筛选 4 户高分企业">查看高分企业<span>快速定位优质企业</span></button>
+              <button class="outline-action" type="button" data-show-toast="已生成批量触达名单">发起批量触达<span>批量触达链上企业</span></button>
+            </div>
+          </div>
+
+          <div class="industry-tab" data-industry-panel="enterprise">
+            <article class="app-card enterprise-card" id="industryEnterprise"></article>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="policy">
+          <div class="subpage-header">
+            <button class="back-button" type="button" data-back-home>‹ 属地经营助手</button>
+            <span>政策分析</span>
+          </div>
+          <div class="perspective-bar" aria-label="政策分析视角">
+            <button class="active" type="button" data-policy-tab="industry" aria-current="page">看行业</button>
+            <button type="button" data-policy-tab="enterprise">看企业</button>
+          </div>
+          <div class="policy-tab active" data-policy-panel="industry">
+            <div class="policy-analysis" id="policyAnalysis"></div>
+          </div>
+          <div class="policy-tab" data-policy-panel="enterprise">
+            <div class="policy-enterprise" id="policyEnterprise"></div>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="customer">
+          <div class="subpage-header">
+            <button class="back-button" type="button" data-back-home>‹ 属地经营助手</button>
+            <span>客户360</span>
+          </div>
+          <div class="perspective-bar" aria-label="客户画像视角">
+            <button type="button" data-open-view="industry">看行业</button>
+            <button class="active" type="button" aria-current="page">看企业</button>
+          </div>
+          <div class="customer-view" id="customerProfile"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog class="ai-script-dialog" id="aiScriptDialog" aria-labelledby="aiScriptTitle">
+      <div class="dialog-head">
+        <div><span>AI</span><div><h2 id="aiScriptTitle">客户拜访话术</h2><p id="aiScriptCustomer"></p></div></div>
+        <button type="button" id="closeAiScript" aria-label="关闭话术">×</button>
+      </div>
+      <div class="ai-script-content" id="aiScriptContent"></div>
+      <div class="dialog-actions">
+        <button class="outline-action" type="button" id="regenerateScript">重新生成</button>
+        <button class="primary-action" type="button" id="useAiScript">采用话术</button>
+      </div>
+    </dialog>
+
+    <script src="./chengdu-map.js?v=2"></script>
+    <script src="./data.js?v=9"></script>
+    <script src="./app.js?v=8"></script>
+  </body>
+</html>
